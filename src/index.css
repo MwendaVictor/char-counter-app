@@ -1,13 +1,176 @@
-body {
+/* RESET + BASE STYLES */
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY STYLING */
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SMOOTH TEXT */
+body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* GLOBAL CONTAINER IMPROVEMENT */
+.container {
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+/* HEADINGS */
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* TEXTAREA */
+.textarea {
+  width: 100%;
+  height: 130px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  resize: none;
+  background: #0f172a;
+  color: #f8fafc;
+  transition: 0.3s ease;
+}
+
+.textarea:focus {
+  box-shadow: 0 0 0 2px #38bdf8;
+}
+
+/* STATS */
+.stats {
+  margin-top: 20px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* COLORS */
+.safe {
+  color: #22c55e;
+}
+
+.danger {
+  color: #ef4444;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+  width: 100%;
+  height: 14px;
+  background: #334155;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.4s ease-in-out;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar.over-limit {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* PROGRESS TEXT */
+.progress-text {
+  font-size: 10px;
+  color: white;
+  padding-left: 6px;
+}
+
+/* BUTTON (for future use) */
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+/* CODE (optional keep) */
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+.textarea::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* blinking cursor illusion */
+.textarea:focus::placeholder {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.3;
+  }
+}
+/* Typing indicator */
+.typing-indicator {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #94a3b8;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.typing-indicator.active {
+  opacity: 1;
+}
+
+/* subtle pulse effect while typing */
+.textarea:focus {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
 }
